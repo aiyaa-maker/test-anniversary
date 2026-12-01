@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วันครบรอบของเรา - Happy Anniversary</title>
+    <!-- โหลดฟอนต์ Mali และ Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ==========================================================================
+           1. ตัวแปรสีโทนฟ้าพาสเทล (Sky Blue / Baby Blue Pastel) และฟอนต์หลัก
+           ========================================================================== */
+        :root {
+            --sky-lightest: #F4FBFF;
+            --sky-soft: #E8F6FF;
+            --sky-pastel: #CBE9FF;
+            --sky-medium: #7EC8F8;
+            --sky-accent: #4FA8E8;
+            --text-primary: #3B546A;   /* สีน้ำเงินเทาเข้ม อ่านง่าย สบายตา */
+            --text-secondary: #748FA6; /* สีฟ้าเทาละมุน */
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Mali', 'Prompt', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--sky-lightest);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           2. Dreamy Haze — หมอกสีฟ้าพาสเทลฟุ้งเบาๆ เป็นพื้นหลัง
+           ========================================================================== */
+        .dreamy-haze {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F4FBFF 60%, #E8F6FF 100%);
+        }
+
+        .haze-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.7;
+            animation: floatOrb 16s ease-in-out infinite alternate;
+        }
+
+        .orb-sky-1 {
+            width: 300px;
+            height: 300px;
+            background: #CBE9FF;
+            top: -60px;
+            left: -60px;
+        }
+
+        .orb-sky-2 {
+            width: 340px;
+            height: 340px;
+            background: #E8F6FF;
+            bottom: -80px;
+            right: -60px;
+            animation-delay: -5s;
+        }
+
+        .orb-sky-3 {
+            width: 240px;
+            height: 240px;
+            background: #BCE3FF;
+            top: 42%;
+            right: -40px;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.06); }
+            100% { transform: translate(-15px, 15px) scale(0.96); }
+        }
+
+        /* ==========================================================================
+           3. Floating Hearts — หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ
+           ========================================================================== */
+        #floating-hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: riseUp linear forwards;
+            user-select: none;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.75);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            85% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(-108vh) translateX(var(--sway, 22px)) rotate(var(--rot, 18deg)) scale(1.08);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           4. Splash Modal (Pop-up เริ่มต้น โทนสีฟ้าพาสเทล ขนาดพอดีจอมือถือ)
+           ========================================================================== */
+        .splash-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(244, 251, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+        }
+
+        .splash-overlay.hidden-modal {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .reference-card {
+            position: relative;
+            width: 100%;
+            max-width: 370px;
+            background: #FFFFFF;
+            border-radius: 32px;
+            padding: 2.75rem 1.75rem 2.25rem;
+            box-shadow: 
+                0 20px 50px rgba(126, 200, 248, 0.22),
+                0 6px 18px rgba(79, 168, 232, 0.08),
+                0 0 0 1px #E8F6FF;
+            text-align: center;
+            animation: cardPopIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardPopIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* วงกลมไล่สีฟ้าพาสเทลด้านบนตรงกลางการ์ด */
+        .top-circle-badge {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #CBE9FF 0%, #E8F6FF 55%, #F4FBFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.95), 0 6px 16px rgba(126, 200, 248, 0.22);
+        }
+
+        /* ปุ่ม Next ทรงแคปซูลไล่สีฟ้าพาสเทล */
+        .btn-next-gradient {
+            width: 100%;
+            padding: 0.95rem 1.5rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #CBE9FF 0%, #E8F6FF 50%, #BCE3FF 100%);
+            color: #3B546A;
+            font-family: 'Mali', 'Prompt', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 1.5px solid #FFFFFF;
+            box-shadow: 
+                0 8px 20px rgba(126, 200, 248, 0.28),
+                0 2px 6px rgba(79, 168, 232, 0.08);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-next-gradient:hover {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 
+                0 12px 24px rgba(126, 200, 248, 0.38),
+                0 4px 10px rgba(79, 168, 232, 0.14);
+        }
+
+        .btn-next-gradient:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ==========================================================================
+           5. โครงสร้าง Mobile-first Container (max-width: 420px กึ่งกลางหน้าจอ)
+           ========================================================================== */
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 1.25rem 1.15rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .main-content {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+            pointer-events: none;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* กรอบรูปโพลารอยด์สีขาวสะอาดตา */
+        .polaroid-frame {
+            background: #FFFFFF;
+            padding: 12px 12px 20px 12px;
+            border-radius: 26px;
+            box-shadow: 
+                0 14px 35px rgba(126, 200, 248, 0.18),
+                0 4px 12px rgba(79, 168, 232, 0.06);
+            border: 1px solid #E8F6FF;
+            transition: transform 0.35s ease;
+        }
+
+        .polaroid-frame:hover {
+            transform: translateY(-3px);
+        }
+
+        /* เคอร์เซอร์กระพริบสีฟ้าพาสเทลสำหรับ Letter-by-Letter Reveal */
+        .typing-cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.15em;
+            background-color: #4FA8E8;
+            margin-left: 3px;
+            vertical-align: text-bottom;
+            border-radius: 2px;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* ==========================================================================
+           6. Mini Vinyl Player — แผ่นเสียงสีฟ้าพาสเทลขนาดจิ๋วหมุนตามเพลง
+           ========================================================================== */
+        .vinyl-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid #E8F6FF;
+            padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+            border-radius: 9999px;
+            box-shadow: 0 6px 18px rgba(126, 200, 248, 0.22);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .vinyl-wrapper:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(126, 200, 248, 0.32);
+        }
+
+        .vinyl-disc {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #CBE9FF 0%, #7EC8F8 65%, #4FA8E8 100%);
+            box-shadow: 
+                inset 0 0 0 2px rgba(255, 255, 255, 0.75),
+                0 2px 8px rgba(79, 168, 232, 0.25);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ร่องแผ่นเสียงวงกลมบางๆ */
+        .vinyl-disc::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .vinyl-disc::after {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.45);
+        }
+
+        /* ฉลากตรงกลางแผ่นเสียงสีขาว-ฟ้าและจุดรูตรงกลาง */
+        .vinyl-label {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid #E8F6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .vinyl-spindle {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #4FA8E8;
+        }
+
+        /* อนิเมชันหมุนช้าๆ เมื่อเพลงกำลังเล่น */
+        .vinyl-spinning {
+            animation: spinVinyl 4s linear infinite;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ตัวโน้ต SVG ขนาดจิ๋วลอยขึ้นเบาๆ รอบแผ่นเสียง */
+        .vinyl-note {
+            position: absolute;
+            pointer-events: none;
+            color: #4FA8E8;
+            opacity: 0;
+        }
+
+        .vinyl-playing .vinyl-note-1 {
+            animation: floatNote1 2.4s ease-out infinite;
+        }
+
+        .vinyl-playing .vinyl-note-2 {
+            animation: floatNote2 2.8s ease-out 1.1s infinite;
+        }
+
+        @keyframes floatNote1 {
+            0% { transform: translate(10px, 6px) scale(0.6) rotate(-10deg); opacity: 0; }
+            25% { opacity: 0.9; }
+            100% { transform: translate(-6px, -24px) scale(1) rotate(12deg); opacity: 0; }
+        }
+
+        @keyframes floatNote2 {
+            0% { transform: translate(22px, 8px) scale(0.55) rotate(8deg); opacity: 0; }
+            25% { opacity: 0.85; }
+            100% { transform: translate(34px, -22px) scale(0.95) rotate(-14deg); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           7. Scratch Card — การ์ดขูดลุ้นข้อความลับโทนฟ้าพาสเทล
+           ========================================================================== */
+        .scratch-card-container {
+            position: relative;
+            width: 100%;
+            height: 132px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #F4FBFF 0%, #E8F6FF 100%);
+            border: 1.5px dashed #7EC8F8;
+            box-shadow: inset 0 2px 10px rgba(126, 200, 248, 0.14);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .scratch-secret-content {
+            position: absolute;
+            inset: 0;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 1;
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: grab;
+            touch-action: none; /* ป้องกันหน้าจอเลื่อนขณะใช้นิ้วถูบนมือถือ */
+            transition: opacity 0.65s ease;
+        }
+
+        #scratch-canvas:active {
+            cursor: grabbing;
+        }
+
+        #scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#CBE9FF] selection:text-[#3B546A]">
+
+    <!-- พื้นหลัง Dreamy Haze (หมอกสีฟ้าพาสเทลฟุ้งเบาๆ) -->
+    <div class="dreamy-haze" aria-hidden="true">
+        <div class="haze-orb orb-sky-1"></div>
+        <div class="haze-orb orb-sky-2"></div>
+        <div class="haze-orb orb-sky-3"></div>
+    </div>
+
+    <!-- คอนเทนเนอร์สำหรับ Floating Hearts (หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นช้าๆ) -->
+    <div id="floating-hearts-container" aria-hidden="true"></div>
+
+    <!-- ========================================================================
+         [จุดแก้ไขเพลง MP3 ในโค้ด]
+         หากต้องการใส่ไฟล์เพลง MP3 ของตัวเอง ให้นำลิงก์ไฟล์เพลงมาวางใน src="" ด้านล่าง
+         (หากเว้นว่างไว้ ระบบจะเล่นทำนองกล่องดนตรี Web Audio API ให้อัตโนมัติ)
+         ======================================================================== -->
+    <audio id="bg-music" loop preload="auto" src=""></audio>
+
+    <!-- ========================================================================
+         1. SPLASH MODAL (Pop-up เริ่มต้น โทนสีฟ้าพาสเทล)
+         - ไม่มีป้าย WELCOME และไม่มีข้อความย่อย
+         - หัวข้อหลัก: "วันนี้วันอะไร ?-? วันครบรอบของเค้ากับเจ้าหมู"
+         - ปุ่ม Next พร้อมลูกศร SVG
+         ======================================================================== -->
+    <div id="splash-modal" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+        <div class="reference-card">
+            
+            <!-- ไอคอนหัวใจ SVG สีฟ้าพาสเทลมุมบนซ้าย -->
+            <svg class="absolute top-5 left-5 w-6 h-6 text-[#CBE9FF]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+
+            <!-- วงกลมไล่สีฟ้าพาสเทลตรงกลางพร้อมไอคอนหัวใจ SVG -->
+            <div class="top-circle-badge">
+                <svg class="w-9 h-9 text-[#7EC8F8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <!-- ข้อความหลักตามเงื่อนไข (ไม่มีป้าย WELCOME และไม่มีข้อความตัวเล็ก) -->
+            <h1 id="splash-title" class="text-[1.32rem] font-bold leading-relaxed text-[#3B546A] mb-7 px-1">
+                วันนี้วันอะไร ?-?<br>
+                <span class="text-[#4FA8E8]">วันครบรอบของเค้ากับเจ้าหมู</span>
+            </h1>
+
+            <!-- ปุ่ม Next ทรงแคปซูลไล่สีฟ้าพาสเทล พร้อมลูกศร SVG -->
+            <button id="next-btn" onclick="enterAnniversaryPage()" class="btn-next-gradient">
+                <span>Next</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+
+            <!-- ไอคอนดาว SVG สีฟ้าอ่อนมุมล่างขวา -->
+            <svg class="absolute bottom-5 right-5 w-6 h-6 text-[#CBE9FF]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+
+        </div>
+    </div>
+
+    <!-- ========================================================================
+         2. หน้าหลักวันครบรอบ (Mobile-first Layout: max-width 420px กึ่งกลางจอ)
+         ======================================================================== -->
+    <main id="main-content" class="main-content mobile-shell">
+
+        <!-- ส่วนหัวมินิมอล: ป้ายชื่อวันครบรอบ + แผ่นเสียงหมุนตามเพลง (Mini Vinyl Player) -->
+        <header class="flex items-center justify-between pt-1">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#E8F6FF] shadow-sm">
+                <svg class="w-4 h-4 text-[#4FA8E8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="text-xs font-semibold tracking-wide text-[#4FA8E8]">Happy Anniversary</span>
+            </div>
+
+            <!-- ปุ่มแผ่นเสียงหมุนตามเพลง (Mini Vinyl Player) -->
+            <button id="vinyl-player-btn" 
+                    onclick="toggleMusic()"
+                    aria-label="เปิดหรือปิดเพลง"
+                    class="vinyl-wrapper">
+                <!-- ตัวโน้ต SVG ขนาดจิ๋วลอยขึ้นเบาๆ รอบแผ่นเสียงเมื่อเพลงเล่น -->
+                <svg class="vinyl-note vinyl-note-1 w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+                <svg class="vinyl-note vinyl-note-2 w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+
+                <!-- ตัวแผ่นเสียงสีฟ้าพาสเทลขนาดจิ๋ว -->
+                <div id="vinyl-disc" class="vinyl-disc">
+                    <div class="vinyl-label">
+                        <div class="vinyl-spindle"></div>
+                    </div>
+                </div>
+
+                <!-- สถานะเพลง -->
+                <div class="text-left pr-0.5">
+                    <span id="music-status-text" class="block text-[0.72rem] font-semibold text-[#3B546A] leading-tight">Playing</span>
+                    <span id="music-sub-text" class="block text-[0.62rem] text-[#748FA6] leading-tight">แตะเพื่อหยุด</span>
+                </div>
+            </button>
+        </header>
+
+        <!-- ส่วนที่ 1: กรอบรูปโพลารอยด์คู่รัก (ปลอดระบบอัปโหลด แก้ลิงก์รูปในโค้ดได้โดยตรง) -->
+        <section class="polaroid-frame w-full" aria-label="กรอบรูปความทรงจำ">
+            <div class="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-gradient-to-br from-[#F4FBFF] via-[#E8F6FF] to-[#CBE9FF]/60 flex items-center justify-center border border-[#E8F6FF]">
+                
+                <!-- ภาพประกอบ SVG เส้นมินิมอลโทนสีฟ้าพาสเทล (แสดงเป็นค่าเริ่มต้นเมื่อยังไม่ได้ใส่ลิงก์รูปภาพ) -->
+                <div id="default-svg-illustration" class="w-full h-full flex flex-col items-center justify-center p-4">
+                    <svg class="w-44 h-44" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- วงกลมแสงละมุนด้านหลัง -->
+                        <circle cx="100" cy="92" r="56" fill="#FFFFFF" opacity="0.78"/>
+                        
+                        <!-- ดาววิบวับ SVG มินิมอล -->
+                        <path d="M46 44L48.5 50.5L55 53L48.5 55.5L46 62L43.5 55.5L37 53L43.5 50.5L46 44Z" fill="#7EC8F8"/>
+                        <path d="M154 38L156 43L161 45L156 47L154 52L152 47L147 45L152 43L154 38Z" fill="#4FA8E8"/>
+                        <circle cx="144" cy="64" r="3" fill="#CBE9FF"/>
+                        <circle cx="56" cy="70" r="2.5" fill="#7EC8F8"/>
+
+                        <!-- ก้อนเมฆนุ่มฟูด้านล่าง -->
+                        <path d="M52 132H148C159.046 132 168 123.046 168 112C168 101.662 160.156 93.153 150.095 92.106C146.526 78.268 133.963 68 119 68C107.768 68 97.882 73.768 92.138 82.512C88.742 80.903 84.962 80 81 80C67.193 80 56 91.193 56 105C56 105.714 56.03 106.421 56.089 107.119C48.151 108.918 42 116.017 42 124.5C42 128.642 46.477 132 52 132Z" 
+                              fill="#FFFFFF" stroke="#7EC8F8" stroke-width="2.5" stroke-linejoin="round"/>
+
+                        <!-- หัวใจดวงใหญ่สีฟ้าพาสเทล -->
+                        <path d="M92 98C92 91.5 83.5 91.5 83.5 98C83.5 104.5 92 111 92 111C92 111 100.5 104.5 100.5 98C100.5 91.5 92 91.5 92 98Z" 
+                              fill="#7EC8F8"/>
+                        
+                        <!-- หัวใจดวงเล็กเคียงข้าง -->
+                        <path d="M113 91C113 86.5 107 86.5 107 91C107 95.5 113 100 113 100C113 100 119 95.5 119 91C119 86.5 113 86.5 113 91Z" 
+                              fill="#4FA8E8"/>
+                    </svg>
+                </div>
+
+                <!-- ================================================================
+                     [จุดแก้ไขลิงก์รูปภาพคู่ในโค้ด]
+                     1. นำลิงก์รูปคู่ของคุณมาใส่ใน src="" ด้านล่าง
+                     2. ลบคำว่า "hidden" ออกจาก class ของแท็ก <img> ด้านล่าง
+                     3. เติมคำว่า "hidden" ให้กับ <div id="default-svg-illustration"> ด้านบน
+                     ================================================================ -->
+                <img id="couple-photo" 
+                     src="" 
+                     alt="รูปภาพความทรงจำของเรา" 
+                     class="hidden w-full h-full object-cover">
+            </div>
+
+            <!-- แคปชั่นใต้กรอบรูปโพลารอยด์ -->
+            <div class="mt-3.5 flex items-center justify-center gap-1.5 text-center">
+                <svg class="w-3.5 h-3.5 text-[#7EC8F8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <p class="text-xs font-medium text-[#748FA6]">Our Little Sky & Sweet Memories</p>
+                <svg class="w-3.5 h-3.5 text-[#7EC8F8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 2: การ์ดข้อความความในใจ (Letter-by-Letter Reveal) -->
+        <section class="w-full bg-white/95 backdrop-blur-md rounded-[26px] p-5 shadow-[0_12px_32px_rgba(126,200,248,0.16)] border border-[#E8F6FF]" aria-label="ข้อความถึงเธอ">
+            <div class="flex items-center justify-between mb-3.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#E8F6FF] text-[#4FA8E8]">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span>ถึงคนพิเศษของเค้า</span>
+                </span>
+
+                <!-- ปุ่มอ่านซ้ำ -->
+                <button onclick="replayLetterTyping()" 
+                        title="อ่านข้อความอีกครั้ง"
+                        class="inline-flex items-center gap-1 text-xs font-medium text-[#748FA6] hover:text-[#4FA8E8] transition-colors px-2.5 py-1 rounded-full hover:bg-[#F4FBFF] cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    <span>อ่านซ้ำ</span>
+                </button>
+            </div>
+
+            <!-- พื้นที่แสดงข้อความแบบตัวอักษรปรากฏทีละตัว -->
+            <div class="min-h-[135px] text-[0.96rem] leading-[1.85] text-[#3B546A] font-normal whitespace-pre-line">
+                <span id="typewriter-text"></span><span id="typewriter-cursor" class="typing-cursor"></span>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: การ์ดขูดลุ้นข้อความลับ (Scratch Card โทนฟ้าพาสเทล) -->
+        <section class="w-full bg-white/95 backdrop-blur-md rounded-[26px] p-5 shadow-[0_12px_32px_rgba(126,200,248,0.16)] border border-[#E8F6FF]" aria-label="การ์ดขูดลุ้นข้อความลับ">
+            <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#E8F6FF] text-[#4FA8E8]">
+                    <!-- ไอคอนดาวประกาย SVG มินิมอล -->
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.8h7.6z"/>
+                    </svg>
+                    <span>การ์ดลับสำหรับเธอ</span>
+                </span>
+
+                <!-- ปุ่มรีเซ็ตแผ่นขูด (แสดงเมื่อขูดเปิดแล้ว เผื่ออยากขูดเล่นซ้ำ) -->
+                <button id="reset-scratch-btn" 
+                        onclick="initScratchCard()" 
+                        class="hidden items-center gap-1 text-xs font-medium text-[#748FA6] hover:text-[#4FA8E8] transition-colors px-2.5 py-1 rounded-full hover:bg-[#F4FBFF] cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    <span>ปิดการ์ด</span>
+                </button>
+            </div>
+
+            <!-- กล่องพื้นที่การ์ดขูด -->
+            <div class="scratch-card-container" id="scratch-box">
+                <!-- ================================================================
+                     [จุดแก้ไขข้อความลับใต้การ์ดขูดในโค้ด]
+                     แก้ไขข้อความเซอร์ไพรส์ที่ซ่อนอยู่ด้านใต้ตรงนี้ได้เลยครับ
+                     ================================================================ -->
+                <div class="scratch-secret-content">
+                    <svg class="w-5 h-5 text-[#4FA8E8] mb-1.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <p class="text-[0.95rem] font-bold text-[#3B546A] leading-snug">
+                        คูปองตามใจ 1 วันเต็มไม่จำกัด!
+                    </p>
+                    <p class="text-xs text-[#748FA6] mt-1">
+                        อยากกินอะไร หรืออยากไปเที่ยวไหน บอกเค้าได้เลยนะ
+                    </p>
+                </div>
+
+                <!-- แผ่นฟอยล์สีฟ้าพาสเทลสำหรับใช้นิ้วถู -->
+                <canvas id="scratch-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 4: ปุ่มส่งหัวใจสีฟ้าพาสเทลเพิ่มความน่ารัก -->
+        <div class="w-full flex flex-col items-center gap-2 pt-0.5">
+            <button onclick="burstHearts()" 
+                    class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#CBE9FF] via-[#E8F6FF] to-[#CBE9FF] text-[#3B546A] font-semibold text-sm shadow-[0_10px_24px_rgba(126,200,248,0.28)] border-2 border-white hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-[#4FA8E8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>ส่งหัวใจให้กัน</span>
+                <span id="love-counter" class="ml-1 px-2.5 py-0.5 text-xs rounded-full bg-white text-[#4FA8E8] font-bold shadow-2xs">
+                    0
+                </span>
+            </button>
+            <p class="text-[0.72rem] text-[#748FA6]">แตะปุ่มเพื่อส่งหัวใจลอยขึ้นเต็มท้องฟ้า</p>
+        </div>
+
+    </main>
+
+    <!-- ========================================================================
+         JAVASCRIPT ควบคุมการทำงานทั้งหมด
+         ======================================================================== -->
+    <script>
+        /* ======================================================================
+           1. [จุดแก้ไขข้อความความในใจในโค้ด]
+              แก้ไขข้อความในตัวแปร LOVE_MESSAGE ด้านล่างได้เลย (รองรับการขึ้นบรรทัดใหม่)
+           ====================================================================== */
+        const LOVE_MESSAGE = `สุขสันต์วันครบรอบนะคนเก่งของเค้า
+ขอบคุณที่เข้ามาเป็นความสุขและความสบายใจในทุกๆ วันเลยนะ
+อยู่ยิ้มด้วยกันแบบนี้ไปนานๆ กินของอร่อยด้วยกันเยอะๆ 
+เค้าจะคอยอยู่ข้างๆ และรักเธอมากขึ้นทุกวันเลย รักนะค้าบ`;
+
+        let typingTimer = null;
+        let loveCount = 0;
+
+        /* ======================================================================
+           2. Floating Hearts — หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ
+           ====================================================================== */
+        const heartsContainer = document.getElementById('floating-hearts-container');
+        const skyHeartColors = ['#CBE9FF', '#7EC8F8', '#4FA8E8', '#B5E0FF', '#9AD6FA'];
+
+        function createFloatingHeart(customX = null, isBurst = false) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            
+            const size = isBurst ? (Math.random() * 14 + 14) : (Math.random() * 12 + 12);
+            const leftPos = customX !== null ? customX : (Math.random() * 94 + 3);
+            const duration = isBurst ? (Math.random() * 2.2 + 2.8) : (Math.random() * 6 + 8);
+            const sway = (Math.random() - 0.5) * 60;
+            const rot = (Math.random() - 0.5) * 45;
+            const color = skyHeartColors[Math.floor(Math.random() * skyHeartColors.length)];
+
+            heart.style.left = `${leftPos}vw`;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.setProperty('--sway', `${sway}px`);
+            heart.style.setProperty('--rot', `${rot}deg`);
+
+            heart.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="${color}" width="100%" height="100%">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            `;
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // สร้างหัวใจสีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ ต่อเนื่อง
+        setInterval(() => {
+            createFloatingHeart();
+        }, 950);
+
+        for (let i = 0; i < 6; i++) {
+            setTimeout(() => createFloatingHeart(), i * 350);
+        }
+
+        // ปล่อยหัวใจเพิ่มเมื่อกดปุ่มส่งหัวใจ
+        function burstHearts() {
+            loveCount++;
+            document.getElementById('love-counter').textContent = loveCount;
+
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const randomX = Math.random() * 88 + 6;
+                    createFloatingHeart(randomX, true);
+                }, i * 55);
+            }
+        }
+
+        /* ======================================================================
+           3. Letter-by-Letter Reveal — ตัวอักษรปรากฏทีละตัว
+           ====================================================================== */
+        function startLetterByLetterReveal() {
+            const textEl = document.getElementById('typewriter-text');
+            const cursorEl = document.getElementById('typewriter-cursor');
+            
+            if (typingTimer) clearTimeout(typingTimer);
+            textEl.textContent = '';
+            cursorEl.style.display = 'inline-block';
+
+            const characters = Array.from(LOVE_MESSAGE);
+            let index = 0;
+
+            function typeNextChar() {
+                if (index < characters.length) {
+                    textEl.textContent += characters[index];
+                    index++;
+                    const delay = characters[index - 1] === '\n' ? 300 : 50;
+                    typingTimer = setTimeout(typeNextChar, delay);
+                }
+            }
+
+            typeNextChar();
+        }
+
+        function replayLetterTyping() {
+            startLetterByLetterReveal();
+        }
+
+        /* ======================================================================
+           4. ระบบเพลง Music Box Web Audio API ในตัว + Mini Vinyl Player
+           ====================================================================== */
+        let isPlaying = false;
+        let audioCtx = null;
+        let melodyInterval = null;
+
+        const musicBoxNotes = [
+            523.25, 659.25, 783.99, 1046.50,
+            987.77, 783.99, 659.25, 783.99,
+            587.33, 698.46, 880.00, 1046.50,
+            987.77, 783.99, 659.25, 587.33
+        ];
+        let noteStep = 0;
+
+        function playSynthNote(freq) {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.85);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.9);
+        }
+
+        function startMusic() {
+            const audioEl = document.getElementById('bg-music');
+
+            if (audioEl.getAttribute('src') && audioEl.getAttribute('src').trim() !== '') {
+                audioEl.volume = 0.45;
+                audioEl.play().then(() => {
+                    isPlaying = true;
+                    updateVinylUI(true);
+                }).catch(() => {
+                    startSynthMelody();
+                });
+            } else {
+                startSynthMelody();
+            }
+        }
+
+        function startSynthMelody() {
+            if (melodyInterval) clearInterval(melodyInterval);
+            isPlaying = true;
+            updateVinylUI(true);
+
+            playSynthNote(musicBoxNotes[noteStep % musicBoxNotes.length]);
+            noteStep++;
+
+            melodyInterval = setInterval(() => {
+                if (isPlaying) {
+                    playSynthNote(musicBoxNotes[noteStep % musicBoxNotes.length]);
+                    noteStep++;
+                }
+            }, 620);
+        }
+
+        function stopMusic() {
+            const audioEl = document.getElementById('bg-music');
+            if (audioEl && !audioEl.paused) {
+                audioEl.pause();
+            }
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+            isPlaying = false;
+            updateVinylUI(false);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function updateVinylUI(playing) {
+            const vinylBtn = document.getElementById('vinyl-player-btn');
+            const vinylDisc = document.getElementById('vinyl-disc');
+            const statusText = document.getElementById('music-status-text');
+            const subText = document.getElementById('music-sub-text');
+
+            if (playing) {
+                vinylBtn.classList.add('vinyl-playing');
+                vinylDisc.classList.add('vinyl-spinning');
+                statusText.textContent = 'Playing';
+                subText.textContent = 'แตะเพื่อหยุด';
+            } else {
+                vinylBtn.classList.remove('vinyl-playing');
+                vinylDisc.classList.remove('vinyl-spinning');
+                statusText.textContent = 'Paused';
+                subText.textContent = 'แตะเพื่อเล่น';
+            }
+        }
+
+        /* ======================================================================
+           5. Scratch Card — การ์ดขูดลุ้นข้อความลับด้วย HTML5 Canvas
+           ====================================================================== */
+        let isScratching = false;
+        let isScratchRevealed = false;
+        let lastScratchPoint = null;
+
+        function initScratchCard() {
+            const box = document.getElementById('scratch-box');
+            const canvas = document.getElementById('scratch-canvas');
+            const resetBtn = document.getElementById('reset-scratch-btn');
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            // รีเซ็ตสถานะ
+            isScratching = false;
+            isScratchRevealed = false;
+            lastScratchPoint = null;
+            canvas.classList.remove('revealed');
+            resetBtn.classList.add('hidden');
+            resetBtn.classList.remove('inline-flex');
+
+            // ปรับขนาด Canvas ตามขนาดกล่องจริง (รองรับหน้าจอ Retina / มือถือคมชัด)
+            const rect = box.getBoundingClientRect();
+            const width = rect.width || 340;
+            const height = rect.height || 132;
+            const dpr = window.devicePixelRatio || 1;
+
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+
+            // วาดพื้นหลังแผ่นขูดสีฟ้าพาสเทลไล่เฉดละมุน
+            ctx.globalCompositeOperation = 'source-over';
+            const grad = ctx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, '#CBE9FF');
+            grad.addColorStop(0.5, '#BCE3FF');
+            grad.addColorStop(1, '#9AD6FA');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            // วาดลายจุดและดาว 4 แฉกมินิมอลประดับบนแผ่นขูด
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            const stars = [
+                { x: 28, y: 26, r: 5 },
+                { x: width - 32, y: 28, r: 6 },
+                { x: 38, y: height - 26, r: 4.5 },
+                { x: width - 36, y: height - 24, r: 5 }
+            ];
+            stars.forEach(s => {
+                drawFourPointStar(ctx, s.x, s.y, s.r);
+            });
+
+            // วาดเส้นประกรอบด้านในบางๆ
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 5]);
+            ctx.strokeRect(10, 10, width - 20, height - 20);
+            ctx.setLineDash([]);
+
+            // วาดข้อความแนะนำตรงกลางแผ่นขูด (ปลอดอิโมจิ)
+            ctx.fillStyle = '#3B546A';
+            ctx.font = '600 14px "Mali", "Prompt", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('ใช้นิ้วถูตรงนี้เพื่อเปิดข้อความลับ', width / 2, height / 2);
+        }
+
+        function drawFourPointStar(ctx, cx, cy, r) {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - r);
+            ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+            ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+            ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+            ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function getPointerPos(e, canvas) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function scratchAt(pos) {
+            if (isScratchRevealed) return;
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 34;
+
+            ctx.beginPath();
+            if (lastScratchPoint) {
+                ctx.moveTo(lastScratchPoint.x, lastScratchPoint.y);
+                ctx.lineTo(pos.x, pos.y);
+            } else {
+                ctx.arc(pos.x, pos.y, 17, 0, Math.PI * 2);
+            }
+            ctx.stroke();
+            lastScratchPoint = pos;
+        }
+
+        function checkScratchPercentage() {
+            if (isScratchRevealed) return;
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const resetBtn = document.getElementById('reset-scratch-btn');
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imageData.data;
+            let transparentPixels = 0;
+            const totalSampled = pixels.length / 16; // สุ่มตรวจทุก 4 พิกเซลเพื่อความลื่นไหล
+
+            for (let i = 3; i < pixels.length; i += 16) {
+                if (pixels[i] < 128) {
+                    transparentPixels++;
+                }
+            }
+
+            const scratchedRatio = transparentPixels / totalSampled;
+            if (scratchedRatio > 0.55) {
+                isScratchRevealed = true;
+                canvas.classList.add('revealed');
+                resetBtn.classList.remove('hidden');
+                resetBtn.classList.add('inline-flex');
+
+                // ปล่อยหัวใจฉลองเบาๆ เมื่อเปิดการ์ดสำเร็จ
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        createFloatingHeart(Math.random() * 88 + 6, true);
+                    }, i * 70);
+                }
+            }
+        }
+
+        function setupScratchEvents() {
+            const canvas = document.getElementById('scratch-canvas');
+
+            // รองรับเมาส์ (Desktop)
+            canvas.addEventListener('mousedown', (e) => {
+                isScratching = true;
+                lastScratchPoint = null;
+                scratchAt(getPointerPos(e, canvas));
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isScratching) return;
+                scratchAt(getPointerPos(e, canvas));
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isScratching) return;
+                isScratching = false;
+                lastScratchPoint = null;
+                checkScratchPercentage();
+            });
+
+            // รองรับการใช้นิ้วถูบนหน้าจอมือถือ (Touch)
+            canvas.addEventListener('touchstart', (e) => {
+                isScratching = true;
+                lastScratchPoint = null;
+                scratchAt(getPointerPos(e, canvas));
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isScratching) return;
+                scratchAt(getPointerPos(e, canvas));
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => {
+                if (!isScratching) return;
+                isScratching = false;
+                lastScratchPoint = null;
+                checkScratchPercentage();
+            });
+        }
+
+        /* ======================================================================
+           6. ฟังก์ชันเมื่อกดปุ่ม Next บน Pop-up เริ่มต้น
+           ====================================================================== */
+        function enterAnniversaryPage() {
+            const splashModal = document.getElementById('splash-modal');
+            const mainContent = document.getElementById('main-content');
+
+            splashModal.classList.add('hidden-modal');
+            mainContent.classList.add('visible');
+
+            // วาดแผ่นขูดเมื่อหน้าหลักแสดงผลเพื่อให้ได้ขนาดกล่องที่ถูกต้อง
+            initScratchCard();
+
+            // เริ่มเล่นเพลงพร้อมหมุนแผ่นเสียง Mini Vinyl Player
+            startMusic();
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFloatingHeart(Math.random() * 88 + 6, true);
+                }, i * 60);
+            }
+
+            setTimeout(() => {
+                startLetterByLetterReveal();
+            }, 500);
+        }
+
+        // เตรียม Event สำหรับการ์ดขูดเมื่อโหลดหน้าเสร็จ
+        window.addEventListener('DOMContentLoaded', () => {
+            setupScratchEvents();
+        });
+    </script>
+</body>
+</html>
