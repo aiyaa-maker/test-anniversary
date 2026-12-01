@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* ==========================================================================
-           1. ตัวแปรสีโทนฟ้าพาสเทล (Sky Blue / Baby Blue Pastel) และฟอนต์หลัก
+1. ตัวแปรสีโทนฟ้าพาสเทล (Sky Blue / Baby Blue Pastel) และฟอนต์หลัก
            ========================================================================== */
         :root {
             --sky-lightest: #F4FBFF;
@@ -41,7 +41,7 @@
         }
 
         /* ==========================================================================
-           2. Dreamy Haze — หมอกสีฟ้าพาสเทลฟุ้งเบาๆ เป็นพื้นหลัง
+2. Dreamy Haze — หมอกสีฟ้าพาสเทลฟุ้งเบาๆ เป็นพื้นหลัง
            ========================================================================== */
         .dreamy-haze {
             position: fixed;
@@ -92,7 +92,7 @@
         }
 
         /* ==========================================================================
-           3. Floating Hearts — หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ
+3. Floating Hearts — หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ
            ========================================================================== */
         #floating-hearts-container {
             position: fixed;
@@ -128,7 +128,7 @@
         }
 
         /* ==========================================================================
-           4. Splash Modal (Pop-up เริ่มต้น โทนสีฟ้าพาสเทล ขนาดพอดีจอมือถือ)
+4. Splash Modal (Pop-up เริ่มต้น โทนสีฟ้าพาสเทล ขนาดพอดีจอมือถือ)
            ========================================================================== */
         .splash-overlay {
             position: fixed;
@@ -168,6 +168,37 @@
         @keyframes cardPopIn {
             0% { opacity: 0; transform: scale(0.92) translateY(16px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* อนิเมชันน่ารักสำหรับหัวใจและดาวบน Pop-up */
+        .splash-heart-float {
+            animation: splashHeartFloat 2.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes splashHeartFloat {
+            0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+            50% { transform: translateY(-6px) rotate(6deg) scale(1.08); }
+        }
+
+        .splash-badge-heart {
+            animation: splashBadgePulse 2s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes splashBadgePulse {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.12) rotate(4deg); }
+        }
+
+        .splash-star-twinkle {
+            animation: splashStarTwinkle 2.8s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes splashStarTwinkle {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-5px) rotate(18deg) scale(1.14); }
         }
 
         /* วงกลมไล่สีฟ้าพาสเทลด้านบนตรงกลางการ์ด */
@@ -217,7 +248,7 @@
         }
 
         /* ==========================================================================
-           5. โครงสร้าง Mobile-first Container (max-width: 420px กึ่งกลางหน้าจอ)
+5. โครงสร้าง Mobile-first Container (max-width: 420px กึ่งกลางหน้าจอ)
            ========================================================================== */
         .mobile-shell {
             width: 100%;
@@ -277,7 +308,7 @@
         }
 
         /* ==========================================================================
-           6. Mini Vinyl Player — แผ่นเสียงสีฟ้าพาสเทลขนาดจิ๋วหมุนตามเพลง
+6. Mini Vinyl Player — แผ่นเสียงสีฟ้าพาสเทลขนาดจิ๋วหมุนตามเพลง
            ========================================================================== */
         .vinyl-wrapper {
             position: relative;
@@ -390,7 +421,7 @@
         }
 
         /* ==========================================================================
-           7. Scratch Card — การ์ดขูดลุ้นข้อความลับโทนฟ้าพาสเทล
+7. Scratch Card — การ์ดขูดลุ้นข้อความลับโทนฟ้าพาสเทล
            ========================================================================== */
         .scratch-card-container {
             position: relative;
@@ -452,28 +483,27 @@
 
     <!-- ========================================================================
          [จุดแก้ไขเพลง MP3 ในโค้ด]
-         หากต้องการใส่ไฟล์เพลง MP3 ของตัวเอง ให้นำลิงก์ไฟล์เพลงมาวางใน src="" ด้านล่าง
-         (หากเว้นว่างไว้ ระบบจะเล่นทำนองกล่องดนตรี Web Audio API ให้อัตโนมัติ)
+         ตั้งค่าไฟล์เพลง bg.mp3 เรียบร้อยแล้ว
          ======================================================================== -->
-    <audio id="bg-music" loop preload="auto" src=""></audio>
+    <audio id="bg-music" loop preload="auto" src="bg.mp3"></audio>
 
     <!-- ========================================================================
-         1. SPLASH MODAL (Pop-up เริ่มต้น โทนสีฟ้าพาสเทล)
-         - ไม่มีป้าย WELCOME และไม่มีข้อความย่อย
-         - หัวข้อหลัก: "วันนี้วันอะไร ?-? วันครบรอบของเค้ากับเจ้าหมู"
-         - ปุ่ม Next พร้อมลูกศร SVG
+1. SPLASH MODAL (Pop-up เริ่มต้น โทนสีฟ้าพาสเทล)
+- ไม่มีป้าย WELCOME และไม่มีข้อความย่อย
+- หัวข้อหลัก: "วันนี้วันอะไร ?-? วันครบรอบของเค้ากับเจ้าหมู"
+- ปุ่ม Next พร้อมลูกศร SVG
          ======================================================================== -->
     <div id="splash-modal" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
         <div class="reference-card">
             
             <!-- ไอคอนหัวใจ SVG สีฟ้าพาสเทลมุมบนซ้าย -->
-            <svg class="absolute top-5 left-5 w-6 h-6 text-[#CBE9FF]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="splash-heart-float absolute top-5 left-5 w-6 h-6 text-[#CBE9FF]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
 
             <!-- วงกลมไล่สีฟ้าพาสเทลตรงกลางพร้อมไอคอนหัวใจ SVG -->
             <div class="top-circle-badge">
-                <svg class="w-9 h-9 text-[#7EC8F8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg class="splash-badge-heart w-9 h-9 text-[#7EC8F8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
             </div>
@@ -494,7 +524,7 @@
             </button>
 
             <!-- ไอคอนดาว SVG สีฟ้าอ่อนมุมล่างขวา -->
-            <svg class="absolute bottom-5 right-5 w-6 h-6 text-[#CBE9FF]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="splash-star-twinkle absolute bottom-5 right-5 w-6 h-6 text-[#CBE9FF]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
             </svg>
 
@@ -502,7 +532,7 @@
     </div>
 
     <!-- ========================================================================
-         2. หน้าหลักวันครบรอบ (Mobile-first Layout: max-width 420px กึ่งกลางจอ)
+2. หน้าหลักวันครบรอบ (Mobile-first Layout: max-width 420px กึ่งกลางจอ)
          ======================================================================== -->
     <main id="main-content" class="main-content mobile-shell">
 
@@ -543,46 +573,13 @@
             </button>
         </header>
 
-        <!-- ส่วนที่ 1: กรอบรูปโพลารอยด์คู่รัก (ปลอดระบบอัปโหลด แก้ลิงก์รูปในโค้ดได้โดยตรง) -->
+        <!-- ส่วนที่ 1: กรอบรูปโพลารอยด์คู่รัก (ปรับขนาดช่องพอดีกับรูปภาพอัตโนมัติ) -->
         <section class="polaroid-frame w-full" aria-label="กรอบรูปความทรงจำ">
-            <div class="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-gradient-to-br from-[#F4FBFF] via-[#E8F6FF] to-[#CBE9FF]/60 flex items-center justify-center border border-[#E8F6FF]">
-                
-                <!-- ภาพประกอบ SVG เส้นมินิมอลโทนสีฟ้าพาสเทล (แสดงเป็นค่าเริ่มต้นเมื่อยังไม่ได้ใส่ลิงก์รูปภาพ) -->
-                <div id="default-svg-illustration" class="w-full h-full flex flex-col items-center justify-center p-4">
-                    <svg class="w-44 h-44" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <!-- วงกลมแสงละมุนด้านหลัง -->
-                        <circle cx="100" cy="92" r="56" fill="#FFFFFF" opacity="0.78"/>
-                        
-                        <!-- ดาววิบวับ SVG มินิมอล -->
-                        <path d="M46 44L48.5 50.5L55 53L48.5 55.5L46 62L43.5 55.5L37 53L43.5 50.5L46 44Z" fill="#7EC8F8"/>
-                        <path d="M154 38L156 43L161 45L156 47L154 52L152 47L147 45L152 43L154 38Z" fill="#4FA8E8"/>
-                        <circle cx="144" cy="64" r="3" fill="#CBE9FF"/>
-                        <circle cx="56" cy="70" r="2.5" fill="#7EC8F8"/>
-
-                        <!-- ก้อนเมฆนุ่มฟูด้านล่าง -->
-                        <path d="M52 132H148C159.046 132 168 123.046 168 112C168 101.662 160.156 93.153 150.095 92.106C146.526 78.268 133.963 68 119 68C107.768 68 97.882 73.768 92.138 82.512C88.742 80.903 84.962 80 81 80C67.193 80 56 91.193 56 105C56 105.714 56.03 106.421 56.089 107.119C48.151 108.918 42 116.017 42 124.5C42 128.642 46.477 132 52 132Z" 
-                              fill="#FFFFFF" stroke="#7EC8F8" stroke-width="2.5" stroke-linejoin="round"/>
-
-                        <!-- หัวใจดวงใหญ่สีฟ้าพาสเทล -->
-                        <path d="M92 98C92 91.5 83.5 91.5 83.5 98C83.5 104.5 92 111 92 111C92 111 100.5 104.5 100.5 98C100.5 91.5 92 91.5 92 98Z" 
-                              fill="#7EC8F8"/>
-                        
-                        <!-- หัวใจดวงเล็กเคียงข้าง -->
-                        <path d="M113 91C113 86.5 107 86.5 107 91C107 95.5 113 100 113 100C113 100 119 95.5 119 91C119 86.5 113 86.5 113 91Z" 
-                              fill="#4FA8E8"/>
-                    </svg>
-                </div>
-
-                <!-- ================================================================
-                     [จุดแก้ไขลิงก์รูปภาพคู่ในโค้ด]
-                     1. นำลิงก์รูปคู่ของคุณมาใส่ใน src="" ด้านล่าง
-                     2. ลบคำว่า "hidden" ออกจาก class ของแท็ก <img> ด้านล่าง
-                     3. เติมคำว่า "hidden" ให้กับ <div id="default-svg-illustration"> ด้านบน
-                     ================================================================ -->
+            <div class="relative w-full rounded-[18px] overflow-hidden bg-gradient-to-br from-[#F4FBFF] via-[#E8F6FF] to-[#CBE9FF]/60 flex items-center justify-center border border-[#E8F6FF]">
                 <img id="couple-photo" 
-                     src="" 
+                     src="https://i.postimg.cc/28tznvn4/599612b3-10e9-4548-9623-61e04d8465db.jpg" 
                      alt="รูปภาพความทรงจำของเรา" 
-                     class="hidden w-full h-full object-cover">
+                     class="w-full h-auto block">
             </div>
 
             <!-- แคปชั่นใต้กรอบรูปโพลารอยด์ -->
@@ -649,21 +646,14 @@
                 </button>
             </div>
 
-            <!-- กล่องพื้นที่การ์ดขูด -->
+            <!-- กล่องพื้นที่การ์ดขูด (ข้อความล้วน ไม่มีรูปภาพ) -->
             <div class="scratch-card-container" id="scratch-box">
-                <!-- ================================================================
-                     [จุดแก้ไขข้อความลับใต้การ์ดขูดในโค้ด]
-                     แก้ไขข้อความเซอร์ไพรส์ที่ซ่อนอยู่ด้านใต้ตรงนี้ได้เลยครับ
-                     ================================================================ -->
                 <div class="scratch-secret-content">
                     <svg class="w-5 h-5 text-[#4FA8E8] mb-1.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                     <p class="text-[0.95rem] font-bold text-[#3B546A] leading-snug">
-                        คูปองตามใจ 1 วันเต็มไม่จำกัด!
-                    </p>
-                    <p class="text-xs text-[#748FA6] mt-1">
-                        อยากกินอะไร หรืออยากไปเที่ยวไหน บอกเค้าได้เลยนะ
+                        บอกรักเจ้าหมูไม่จำกัดครั้ง
                     </p>
                 </div>
 
@@ -694,19 +684,16 @@
          ======================================================================== -->
     <script>
         /* ======================================================================
-           1. [จุดแก้ไขข้อความความในใจในโค้ด]
+1. [จุดแก้ไขข้อความความในใจในโค้ด]
               แก้ไขข้อความในตัวแปร LOVE_MESSAGE ด้านล่างได้เลย (รองรับการขึ้นบรรทัดใหม่)
            ====================================================================== */
-        const LOVE_MESSAGE = `สุขสันต์วันครบรอบนะคนเก่งของเค้า
-ขอบคุณที่เข้ามาเป็นความสุขและความสบายใจในทุกๆ วันเลยนะ
-อยู่ยิ้มด้วยกันแบบนี้ไปนานๆ กินของอร่อยด้วยกันเยอะๆ 
-เค้าจะคอยอยู่ข้างๆ และรักเธอมากขึ้นทุกวันเลย รักนะค้าบ`;
+        const LOVE_MESSAGE = `วันนี้วันครบรอบย้อนหลังเบบี้นะ เค้าขอโทษที่ชอบทำตัววีนใส่หมู เค้ารักเบบี้มากมากนะ ไม่อยากเสียเบบี้ไปเลย เค้าขอโทษที่เอาแต่ใจเจ้าตูด เค้าอยากมีเบบี้ในทุกทุกวัน อยากให้เบบี้ตั้งใจทำงาน ดูแลตัวเองเยอะเยอะด้วย เค้ารักเบบี้ที่สุดในจักรวาล ❤️`;
 
         let typingTimer = null;
         let loveCount = 0;
 
         /* ======================================================================
-           2. Floating Hearts — หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ
+2. Floating Hearts — หัวใจ SVG สีฟ้าพาสเทลลอยขึ้นอย่างช้าๆ
            ====================================================================== */
         const heartsContainer = document.getElementById('floating-hearts-container');
         const skyHeartColors = ['#CBE9FF', '#7EC8F8', '#4FA8E8', '#B5E0FF', '#9AD6FA'];
@@ -765,7 +752,7 @@
         }
 
         /* ======================================================================
-           3. Letter-by-Letter Reveal — ตัวอักษรปรากฏทีละตัว
+3. Letter-by-Letter Reveal — ตัวอักษรปรากฏทีละตัว
            ====================================================================== */
         function startLetterByLetterReveal() {
             const textEl = document.getElementById('typewriter-text');
@@ -795,7 +782,7 @@
         }
 
         /* ======================================================================
-           4. ระบบเพลง Music Box Web Audio API ในตัว + Mini Vinyl Player
+4. ระบบเพลง Music Box Web Audio API ในตัว + Mini Vinyl Player
            ====================================================================== */
         let isPlaying = false;
         let audioCtx = null;
@@ -908,7 +895,7 @@
         }
 
         /* ======================================================================
-           5. Scratch Card — การ์ดขูดลุ้นข้อความลับด้วย HTML5 Canvas
+5. Scratch Card — การ์ดขูดลุ้นข้อความลับด้วย HTML5 Canvas
            ====================================================================== */
         let isScratching = false;
         let isScratchRevealed = false;
@@ -936,6 +923,7 @@
 
             canvas.width = width * dpr;
             canvas.height = height * dpr;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.scale(dpr, dpr);
 
             // วาดพื้นหลังแผ่นขูดสีฟ้าพาสเทลไล่เฉดละมุน
@@ -1092,7 +1080,7 @@
         }
 
         /* ======================================================================
-           6. ฟังก์ชันเมื่อกดปุ่ม Next บน Pop-up เริ่มต้น
+6. ฟังก์ชันเมื่อกดปุ่ม Next บน Pop-up เริ่มต้น
            ====================================================================== */
         function enterAnniversaryPage() {
             const splashModal = document.getElementById('splash-modal');
